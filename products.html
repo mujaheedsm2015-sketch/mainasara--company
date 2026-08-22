@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Products | Mainasara Trading Company</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#050505;
+    color:#fff;
+    line-height:1.7;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+:root{
+    --black:#050505;
+    --dark:#0a0a0a;
+    --card:#101010;
+    --gold:#c9a227;
+    --gold-light:#ead47a;
+    --white:#fff;
+    --gray:#888;
+    --line:rgba(255,255,255,.09);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:82px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(5,5,5,.9);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:var(--gold);
+}
+
+nav ul{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    list-style:none;
+}
+
+nav a{
+    color:#aaa;
+    font-size:12px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+.nav-btn{
+    padding:11px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold)!important;
+}
+
+.nav-btn:hover{
+    background:var(--gold);
+    color:#050505!important;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:650px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+
+    background:
+        linear-gradient(90deg,
+        rgba(0,0,0,.97),
+        rgba(0,0,0,.72),
+        rgba(0,0,0,.25)),
+        url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=2000&q=90");
+
+    background-size:cover;
+    background-position:center;
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    width:550px;
+    height:550px;
+    right:-200px;
+    top:-200px;
+    border-radius:50%;
+    background:rgba(201,162,39,.14);
+    filter:blur(110px);
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:900px;
+    margin-left:8%;
+}
+
+.hero-label{
+    color:var(--gold-light);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:5px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(55px,7vw,95px);
+    line-height:1;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:700px;
+    color:#aaa;
+    font-size:15px;
+    line-height:2;
+}
+
+.hero-line{
+    width:90px;
+    height:2px;
+    background:var(--gold);
+    margin-top:30px;
+}
+
+/* ================= INTRO ================= */
+
+.intro{
+    padding:110px 7%;
+    background:#f4f1e8;
+    color:#111;
+    text-align:center;
+}
+
+.intro-content{
+    max-width:820px;
+    margin:auto;
+}
+
+.intro-label{
+    color:#967a20;
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.intro h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(42px,5vw,62px);
+    line-height:1.1;
+    margin:15px 0 20px;
+}
+
+.intro p{
+    color:#666;
+    font-size:14px;
+    line-height:2;
+}
+
+/* ================= PRODUCTS ================= */
+
+.products{
+    padding:120px 6%;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(201,162,39,.08),transparent 35%),
+        #060606;
+}
+
+.section-title{
+    text-align:center;
+    max-width:800px;
+    margin:0 auto 65px;
+}
+
+.section-title span{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.section-title h2{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(43px,5vw,65px);
+    line-height:1.1;
+    margin:15px 0;
+}
+
+.section-title p{
+    color:#777;
+    font-size:13px;
+}
+
+/* ================= PRODUCT GRID ================= */
+
+.product-grid{
+    max-width:1250px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.product{
+    background:#0d0d0d;
+    border:1px solid var(--line);
+    overflow:hidden;
+    transition:.4s;
+    position:relative;
+}
+
+.product:hover{
+    transform:translateY(-10px);
+    border-color:rgba(201,162,39,.5);
+    box-shadow:0 30px 70px rgba(0,0,0,.5);
+}
+
+.product-image{
+    height:300px;
+    position:relative;
+    overflow:hidden;
+}
+
+.product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.product:hover .product-image img{
+    transform:scale(1.08);
+}
+
+.product-image:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 50%,rgba(0,0,0,.7));
+}
+
+.product-number{
+    position:absolute;
+    top:18px;
+    left:18px;
+    z-index:2;
+    color:#fff;
+    font-size:10px;
+    letter-spacing:2px;
+    font-weight:800;
+}
+
+.product-content{
+    padding:28px;
+}
+
+.product-category{
+    color:var(--gold);
+    font-size:9px;
+    letter-spacing:3px;
+    font-weight:800;
+}
+
+.product h3{
+    font-family:"Playfair Display",serif;
+    font-size:28px;
+    margin:9px 0;
+}
+
+.product p{
+    color:#777;
+    font-size:12px;
+    line-height:1.8;
+    min-height:65px;
+}
+
+.product-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:22px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+}
+
+.product-price{
+    color:#fff;
+    font-size:12px;
+}
+
+.product-price span{
+    display:block;
+    color:#555;
+    font-size:9px;
+    margin-top:2px;
+}
+
+.product-btn{
+    color:var(--gold);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+}
+
+.product-btn:hover{
+    color:var(--gold-light);
+}
+
+/* ================= CATEGORIES ================= */
+
+.categories{
+    padding:120px 7%;
+    background:#f4f1e8;
+    color:#111;
+}
+
+.categories-title{
+    text-align:center;
+    max-width:750px;
+    margin:auto;
+}
+
+.categories-title span{
+    color:#967a20;
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.categories-title h2{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    line-height:1.1;
+    margin:15px 0;
+}
+
+.categories-title p{
+    color:#666;
+    font-size:13px;
+}
+
+.category-grid{
+    max-width:1150px;
+    margin:60px auto 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.category{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+    color:#fff;
+}
+
+.category img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.6s;
+}
+
+.category:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 25%,rgba(0,0,0,.9));
+}
+
+.category:hover img{
+    transform:scale(1.08);
+}
+
+.category-content{
+    position:absolute;
+    z-index:2;
+    bottom:25px;
+    left:22px;
+}
+
+.category-content span{
+    color:var(--gold-light);
+    font-size:9px;
+    letter-spacing:2px;
+}
+
+.category-content h3{
+    font-family:"Playfair Display",serif;
+    font-size:24px;
+}
+
+/* ================= SUPPLY ================= */
+
+.supply{
+    padding:120px 7%;
+    background:#080808;
+}
+
+.supply-container{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:80px;
+    align-items:center;
+}
+
+.supply-label{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.supply h2{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    line-height:1.1;
+    margin:15px 0 20px;
+}
+
+.supply p{
+    color:#777;
+    font-size:13px;
+    line-height:2;
+}
+
+.supply-box{
+    padding:45px;
+    border:1px solid rgba(201,162,39,.3);
+    background:
+        linear-gradient(145deg,rgba(201,162,39,.08),rgba(255,255,255,.02));
+}
+
+.supply-box h3{
+    font-family:"Playfair Display",serif;
+    font-size:29px;
+    margin-bottom:15px;
+}
+
+.supply-box p{
+    margin-bottom:25px;
+}
+
+.supply-btn{
+    display:inline-block;
+    padding:14px 25px;
+    background:var(--gold);
+    color:#050505;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.supply-btn:hover{
+    background:var(--gold-light);
+    transform:translateY(-3px);
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    padding:120px 7%;
+    text-align:center;
+    background:
+        radial-gradient(circle,rgba(201,162,39,.13),transparent 40%),
+        #050505;
+}
+
+.cta span{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:800;
+}
+
+.cta h2{
+    max-width:850px;
+    margin:18px auto;
+    font-family:"Playfair Display",serif;
+    font-size:clamp(45px,6vw,72px);
+    line-height:1.05;
+}
+
+.cta p{
+    max-width:650px;
+    margin:0 auto 30px;
+    color:#777;
+    font-size:13px;
+}
+
+.cta a{
+    display:inline-block;
+    padding:15px 30px;
+    background:var(--gold);
+    color:#050505;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.cta a:hover{
+    background:var(--gold-light);
+    transform:translateY(-3px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:70px 7% 25px;
+    background:#020202;
+    border-top:1px solid var(--line);
+}
+
+.footer-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:45px;
+}
+
+.footer-brand h2{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.footer-brand h2 span{
+    color:var(--gold);
+}
+
+.footer-brand p{
+    color:#555;
+    font-size:12px;
+    max-width:330px;
+    margin-top:15px;
+}
+
+footer h3{
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+footer a,
+footer p{
+    display:block;
+    color:#555;
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+footer a:hover{
+    color:var(--gold);
+}
+
+.footer-bottom{
+    max-width:1200px;
+    margin:55px auto 0;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    header{
+        height:auto;
+        padding:20px 5%;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .category-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .supply-container{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero{
+        min-height:530px;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .products,
+    .categories,
+    .supply,
+    .cta{
+        padding:80px 6%;
+    }
+
+    .intro{
+        padding:80px 6%;
+    }
+
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+    .category-grid{
+        grid-template-columns:1fr;
+    }
+
+    .categories-title h2,
+    .supply h2{
+        font-size:42px;
+    }
+
+    .supply-box{
+        padding:30px 25px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        gap:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        MAINASARA <span>TRADING COMPANY</span>
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html" class="nav-btn">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            MAINASARA TRADING COMPANY
+        </span>
+
+        <h1>
+            Quality Products.
+            <span>Reliable Supply.</span>
+        </h1>
+
+        <p>
+            Explore our trading and supply categories. From
+            everyday essentials to business and industrial
+            requirements, Mainasara Trading Company connects
+            customers with quality products and dependable
+            sourcing solutions.
+        </p>
+
+        <div class="hero-line"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= INTRO ================= -->
+
+<section class="intro">
+
+    <div class="intro-content">
+
+        <span class="intro-label">
+            OUR PRODUCT CATALOG
+        </span>
+
+        <h2>
+            Products Selected
+            With Purpose.
+        </h2>
+
+        <p>
+            Our product portfolio is designed around quality,
+            availability, customer requirements, and market
+            demand. We work with customers to source and supply
+            products suitable for personal, commercial, retail,
+            wholesale, and organizational needs.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+
+<section class="products">
+
+    <div class="section-title">
+
+        <span>
+            FEATURED PRODUCTS
+        </span>
+
+        <h2>
+            Explore Our
+            Product Categories
+        </h2>
+
+        <p>
+            Discover selected categories available through our
+            trading and supply operations. Availability and
+            pricing may vary depending on quantity, market
+            conditions, and sourcing requirements.
+        </p>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        <!-- PRODUCT 01 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    01
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1583258292688-d0213dc5a3a8?auto=format&fit=crop&w=900&q=85"
+                    alt="Food and agricultural products">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    AGRICULTURE & FOOD
+                </span>
+
+                <h3>
+                    Food Products
+                </h3>
+
+                <p>
+                    Selected food and agricultural products for
+                    households, retailers, wholesalers, and
+                    commercial customers.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Available on Request
+                        <span>QUANTITY DEPENDENT</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        INQUIRE →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 02 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    02
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=85"
+                    alt="Office supplies">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    BUSINESS
+                </span>
+
+                <h3>
+                    Office Supplies
+                </h3>
+
+                <p>
+                    Practical office and workplace supplies for
+                    businesses, schools, organizations, and
+                    professional environments.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Available on Request
+                        <span>WHOLESALE AVAILABLE</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        INQUIRE →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 03 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    03
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85"
+                    alt="Home products">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    HOME & LIFESTYLE
+                </span>
+
+                <h3>
+                    Home Essentials
+                </h3>
+
+                <p>
+                    Useful household and lifestyle products selected
+                    for everyday needs and customer requirements.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Available on Request
+                        <span>PRODUCT DEPENDENT</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        INQUIRE →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 04 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    04
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=85"
+                    alt="Industrial equipment">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    INDUSTRIAL
+                </span>
+
+                <h3>
+                    Industrial Supplies
+                </h3>
+
+                <p>
+                    Selected equipment, materials, and industrial
+                    supply categories for commercial requirements.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Quote Required
+                        <span>PROJECT DEPENDENT</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        REQUEST QUOTE →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 05 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    05
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+                    alt="Technology products">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    TECHNOLOGY
+                </span>
+
+                <h3>
+                    Technology Products
+                </h3>
+
+                <p>
+                    Technology-related products and accessories
+                    sourced according to customer specifications
+                    and availability.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Available on Request
+                        <span>SPECIFICATION DEPENDENT</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        INQUIRE →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- PRODUCT 06 -->
+
+        <article class="product">
+
+            <div class="product-image">
+
+                <span class="product-number">
+                    06
+                </span>
+
+                <img
+                    src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=900&q=85"
+                    alt="General merchandise">
+
+            </div>
+
+            <div class="product-content">
+
+                <span class="product-category">
+                    GENERAL MERCHANDISE
+                </span>
+
+                <h3>
+                    General Products
+                </h3>
+
+                <p>
+                    A flexible range of products sourced according
+                    to customer demand, market availability, and
+                    specific purchasing requirements.
+                </p>
+
+                <div class="product-footer">
+
+                    <div class="product-price">
+                        Request a Quote
+                        <span>CUSTOM SOURCING</span>
+                    </div>
+
+                    <a href="contact.html" class="product-btn">
+                        CONTACT US →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories">
+
+    <div class="categories-title">
+
+        <span>
+            OUR MARKET
+        </span>
+
+        <h2>
+            Supply Across
+            Multiple Categories.
+        </h2>
+
+        <p>
+            Our trading model allows us to work across different
+            product categories while focusing on reliable sourcing,
+            quality, and customer requirements.
+        </p>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <div class="category">
+
+            <img
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85"
+                alt="Agricultural products">
+
+            <div class="category-content">
+
+                <span>01 / CATEGORY</span>
+
+                <h3>
+                    Agriculture
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="category">
+
+            <img
+                src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=85"
+                alt="Business products">
+
+            <div class="category-content">
+
+                <span>02 / CATEGORY</span>
+
+                <h3>
+                    Business
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="category">
+
+            <img
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=85"
+                alt="Commercial products">
+
+            <div class="category-content">
+
+                <span>03 / CATEGORY</span>
+
+                <h3>
+                    Commercial
+                </h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="category">
+
+            <img
+                src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=800&q=85"
+                alt="Industrial products">
+
+            <div class="category-content">
+
+                <span>04 / CATEGORY</span>
+
+                <h3>
+                    Industrial
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SOURCING ================= -->
+
+<section class="supply">
+
+    <div class="supply-container">
+
+        <div>
+
+            <span class="supply-label">
+                LOOKING FOR SOMETHING SPECIFIC?
+            </span>
+
+            <h2>
+                We Can Help You
+                Find It.
+            </h2>
+
+            <p>
+                If you cannot find the product you are looking for
+                in our featured categories, contact our team with
+                the product name, quantity, specifications, and
+                preferred requirements. We can discuss sourcing
+                possibilities based on your request.
+            </p>
+
+        </div>
+
+
+        <div class="supply-box">
+
+            <h3>
+                Request Product Sourcing
+            </h3>
+
+            <p>
+                Tell us what you need and our team can review
+                your request and discuss available sourcing
+                and supply options.
+            </p>
+
+            <a href="contact.html" class="supply-btn">
+                START AN INQUIRY →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <span>
+        MAINASARA TRADING COMPANY
+    </span>
+
+    <h2>
+        The Right Products.
+        The Right Supply.
+        The Right Partner.
+    </h2>
+
+    <p>
+        Talk to our team about products, wholesale supply,
+        sourcing, distribution, import, export, or business
+        opportunities.
+    </p>
+
+    <a href="contact.html">
+        CONTACT OUR TEAM →
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <h2>
+                MAINASARA <span>TRADING COMPANY</span>
+            </h2>
+
+            <p>
+                Connecting Markets. Supplying Quality.
+                Creating Opportunities.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>COMPANY</h3>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Our Team</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>BUSINESS</h3>
+
+            <a href="products.html">Products</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>CONTACT</h3>
+
+            <p>Nigeria</p>
+            <p>info@mainasaratrading.com</p>
+            <p>+234 XXX XXX XXXX</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Mainasara Trading Company.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Connecting Markets. Supplying Quality.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>

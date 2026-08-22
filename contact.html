@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact | Mainasara Trading Company</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#050505;
+    color:#fff;
+    line-height:1.7;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+:root{
+    --black:#050505;
+    --black2:#0b0b0b;
+    --card:#101010;
+    --gold:#c9a227;
+    --gold2:#e8d071;
+    --white:#fff;
+    --gray:#8d8d8d;
+    --line:rgba(255,255,255,.09);
+}
+
+/* ================= HEADER ================= */
+
+header{
+    height:82px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(5,5,5,.88);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:22px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.logo span{
+    color:var(--gold);
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+nav a{
+    color:#aaa;
+    font-size:12px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:var(--gold);
+}
+
+.nav-btn{
+    padding:11px 20px;
+    border:1px solid var(--gold);
+    color:var(--gold)!important;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:var(--gold);
+    color:#050505!important;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:620px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    background:
+        linear-gradient(90deg,rgba(0,0,0,.97),rgba(0,0,0,.72),rgba(0,0,0,.3)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=90");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero:before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    right:-200px;
+    top:-200px;
+    border-radius:50%;
+    background:rgba(201,162,39,.12);
+    filter:blur(100px);
+}
+
+.hero-content{
+    width:850px;
+    margin-left:8%;
+    position:relative;
+    z-index:2;
+}
+
+.hero-label{
+    color:var(--gold2);
+    font-size:11px;
+    letter-spacing:5px;
+    font-weight:700;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(55px,7vw,95px);
+    line-height:1;
+    margin:22px 0;
+    max-width:850px;
+}
+
+.hero h1 span{
+    color:var(--gold);
+}
+
+.hero p{
+    max-width:690px;
+    color:#aaa;
+    font-size:15px;
+    line-height:2;
+}
+
+.hero-line{
+    width:90px;
+    height:2px;
+    background:var(--gold);
+    margin-top:35px;
+}
+
+/* ================= CONTACT AREA ================= */
+
+.contact-section{
+    padding:120px 7%;
+    position:relative;
+    background:
+        radial-gradient(circle at 80% 20%,rgba(201,162,39,.08),transparent 30%),
+        #070707;
+}
+
+.contact-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:80px;
+}
+
+/* ================= INFO ================= */
+
+.contact-info{
+    padding-top:20px;
+}
+
+.small-title{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:700;
+}
+
+.contact-info h2{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    line-height:1.1;
+    margin:18px 0 25px;
+}
+
+.contact-info h2 span{
+    color:var(--gold);
+}
+
+.contact-info>p{
+    color:#777;
+    font-size:14px;
+    line-height:2;
+    max-width:470px;
+    margin-bottom:45px;
+}
+
+.contact-detail{
+    display:flex;
+    gap:18px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+}
+
+.contact-detail:last-child{
+    border-bottom:1px solid var(--line);
+}
+
+.detail-icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold);
+    border:1px solid rgba(201,162,39,.3);
+    flex-shrink:0;
+}
+
+.contact-detail h3{
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:3px;
+}
+
+.contact-detail p{
+    color:#777;
+    font-size:12px;
+}
+
+/* ================= FORM ================= */
+
+.form-wrapper{
+    padding:45px;
+    background:
+        linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 30px 90px rgba(0,0,0,.4);
+    backdrop-filter:blur(20px);
+    position:relative;
+}
+
+.form-wrapper:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:40px;
+    width:80px;
+    height:2px;
+    background:var(--gold);
+}
+
+.form-top{
+    margin-bottom:35px;
+}
+
+.form-top span{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.form-top h2{
+    font-family:"Playfair Display",serif;
+    font-size:38px;
+    margin:8px 0;
+}
+
+.form-top p{
+    color:#707070;
+    font-size:12px;
+}
+
+form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.field{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.field.full{
+    grid-column:1/-1;
+}
+
+label{
+    color:#aaa;
+    font-size:10px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+}
+
+input,
+textarea{
+    width:100%;
+    padding:15px 16px;
+    background:rgba(0,0,0,.35);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.1);
+    outline:none;
+    font-family:Inter,sans-serif;
+    font-size:13px;
+    transition:.3s;
+}
+
+input{
+    height:52px;
+}
+
+textarea{
+    min-height:155px;
+    resize:vertical;
+}
+
+input:focus,
+textarea:focus{
+    border-color:var(--gold);
+    box-shadow:0 0 20px rgba(201,162,39,.08);
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#555;
+}
+
+.submit-btn{
+    grid-column:1/-1;
+    height:55px;
+    border:none;
+    background:linear-gradient(135deg,var(--gold2),var(--gold));
+    color:#050505;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.submit-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 15px 35px rgba(201,162,39,.2);
+}
+
+/* ================= BUSINESS SECTION ================= */
+
+.business{
+    padding:110px 7%;
+    background:#f4f1e8;
+    color:#111;
+}
+
+.business-container{
+    max-width:1100px;
+    margin:auto;
+    text-align:center;
+}
+
+.business .small-title{
+    color:#967a20;
+}
+
+.business h2{
+    font-family:"Playfair Display",serif;
+    font-size:55px;
+    line-height:1.1;
+    margin:15px auto 20px;
+    max-width:750px;
+}
+
+.business>div>p{
+    max-width:700px;
+    margin:auto;
+    color:#666;
+    font-size:14px;
+}
+
+.business-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.business-card{
+    padding:35px 25px;
+    background:#fff;
+    border:1px solid #ddd;
+    transition:.3s;
+}
+
+.business-card:hover{
+    transform:translateY(-7px);
+    border-color:var(--gold);
+}
+
+.business-card span{
+    display:block;
+    color:#967a20;
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.business-card h3{
+    font-family:"Playfair Display",serif;
+    font-size:23px;
+    margin-bottom:10px;
+}
+
+.business-card p{
+    color:#777;
+    font-size:12px;
+}
+
+/* ================= CTA ================= */
+
+.cta{
+    padding:120px 7%;
+    text-align:center;
+    background:
+        radial-gradient(circle,rgba(201,162,39,.13),transparent 40%),
+        #050505;
+}
+
+.cta span{
+    color:var(--gold);
+    font-size:10px;
+    letter-spacing:4px;
+    font-weight:700;
+}
+
+.cta h2{
+    max-width:850px;
+    margin:18px auto;
+    font-family:"Playfair Display",serif;
+    font-size:clamp(45px,6vw,72px);
+    line-height:1.05;
+}
+
+.cta p{
+    max-width:650px;
+    margin:0 auto 30px;
+    color:#777;
+    font-size:13px;
+}
+
+.cta a{
+    display:inline-block;
+    padding:15px 30px;
+    background:var(--gold);
+    color:#050505;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+.cta a:hover{
+    background:var(--gold2);
+    transform:translateY(-3px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    padding:70px 7% 25px;
+    background:#020202;
+    border-top:1px solid var(--line);
+}
+
+.footer-top{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:50px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.footer-brand h2{
+    font-family:"Playfair Display",serif;
+    font-size:25px;
+}
+
+.footer-brand h2 span{
+    color:var(--gold);
+}
+
+.footer-brand p{
+    max-width:330px;
+    color:#555;
+    font-size:12px;
+    margin-top:15px;
+}
+
+footer h3{
+    font-size:11px;
+    letter-spacing:2px;
+    margin-bottom:17px;
+}
+
+footer a,
+footer p{
+    display:block;
+    color:#555;
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+footer a:hover{
+    color:var(--gold);
+}
+
+.footer-bottom{
+    max-width:1200px;
+    margin:55px auto 0;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+    header{
+        height:auto;
+        padding:20px 5%;
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .hero{
+        min-height:550px;
+    }
+
+    .hero-content{
+        margin:0 7%;
+    }
+
+    .contact-container{
+        grid-template-columns:1fr;
+        gap:50px;
+    }
+
+    .business-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-top{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .contact-section,
+    .business,
+    .cta{
+        padding:80px 6%;
+    }
+
+    .contact-info h2,
+    .business h2{
+        font-size:42px;
+    }
+
+    .form-wrapper{
+        padding:28px 20px;
+    }
+
+    form{
+        grid-template-columns:1fr;
+    }
+
+    .field.full{
+        grid-column:auto;
+    }
+
+    .submit-btn{
+        grid-column:auto;
+    }
+
+    .footer-top{
+        grid-template-columns:1fr;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        gap:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <a href="index.html" class="logo">
+        MAINASARA <span>TRADING COMPANY</span>
+    </a>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="team.html">Team</a></li>
+            <li><a href="contact.html" class="nav-btn">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+            MAINASARA TRADING COMPANY
+        </span>
+
+        <h1>
+            Let's Build
+            <span>Business</span>
+            Together.
+        </h1>
+
+        <p>
+            Whether you are looking for quality products, reliable
+            sourcing, wholesale supply, distribution, import and
+            export opportunities, or a long-term business partnership,
+            our team is ready to hear from you.
+        </p>
+
+        <div class="hero-line"></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT ================= -->
+
+<section class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- INFORMATION -->
+
+        <div class="contact-info">
+
+            <span class="small-title">
+                CONTACT OUR TEAM
+            </span>
+
+            <h2>
+                Your Next
+                <span>Opportunity</span>
+                Starts Here.
+            </h2>
+
+            <p>
+                Mainasara Trading Company believes that every great
+                business relationship begins with a conversation.
+                Tell us what you need, what you are looking for, or
+                what you would like to build with us.
+            </p>
+
+
+            <div class="contact-detail">
+
+                <div class="detail-icon">✉</div>
+
+                <div>
+                    <h3>EMAIL</h3>
+                    <p>info@mainasaratrading.com</p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-detail">
+
+                <div class="detail-icon">☎</div>
+
+                <div>
+                    <h3>PHONE</h3>
+                    <p>+234 XXX XXX XXXX</p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-detail">
+
+                <div class="detail-icon">◆</div>
+
+                <div>
+                    <h3>LOCATION</h3>
+                    <p>Nigeria</p>
+                </div>
+
+            </div>
+
+
+            <div class="contact-detail">
+
+                <div class="detail-icon">◷</div>
+
+                <div>
+                    <h3>BUSINESS HOURS</h3>
+                    <p>Monday – Friday · 8:00 AM – 5:00 PM</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM -->
+
+        <div class="form-wrapper">
+
+            <div class="form-top">
+
+                <span>START A CONVERSATION</span>
+
+                <h2>Send an Inquiry</h2>
+
+                <p>
+                    Complete the form below and our team will
+                    receive your message.
+                </p>
+
+            </div>
+
+
+            <form
+                action="https://api.web3forms.com/submit"
+                method="POST">
+
+                <input
+                    type="hidden"
+                    name="access_key"
+                    value="376a0a4e-c3bb-4e35-8323-c736c8e009fd">
+
+                <input
+                    type="hidden"
+                    name="subject"
+                    value="New Business Inquiry - Mainasara Trading Company">
+
+                <input
+                    type="hidden"
+                    name="from_name"
+                    value="Mainasara Trading Company Website">
+
+                <div class="field">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Your full name"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="your@email.com"
+                        required>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="+234">
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="company">
+                        Company
+                    </label>
+
+                    <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        placeholder="Company name">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label for="subject">
+                        What Can We Help With?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        name="inquiry"
+                        placeholder="Product sourcing, wholesale, distribution, partnership...">
+
+                </div>
+
+
+                <div class="field full">
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Tell us about your requirements..."
+                        required></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn">
+
+                    SEND BUSINESS INQUIRY →
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SERVICES ================= -->
+
+<section class="business">
+
+    <div class="business-container">
+
+        <span class="small-title">
+            WHAT WE CAN DISCUSS
+        </span>
+
+        <h2>
+            More Than a Message.
+            A Business Opportunity.
+        </h2>
+
+        <p>
+            Our team welcomes conversations from businesses,
+            retailers, wholesalers, organizations, suppliers,
+            distributors, and potential partners.
+        </p>
+
+
+        <div class="business-grid">
+
+            <div class="business-card">
+
+                <span>01</span>
+
+                <h3>
+                    Product Sourcing
+                </h3>
+
+                <p>
+                    Looking for a specific product? Tell us what
+                    you need and let us explore suitable sourcing
+                    opportunities.
+                </p>
+
+            </div>
+
+
+            <div class="business-card">
+
+                <span>02</span>
+
+                <h3>
+                    Wholesale Supply
+                </h3>
+
+                <p>
+                    Discuss bulk purchasing and supply requirements
+                    for your business or organization.
+                </p>
+
+            </div>
+
+
+            <div class="business-card">
+
+                <span>03</span>
+
+                <h3>
+                    Business Partnerships
+                </h3>
+
+                <p>
+                    Interested in working with Mainasara? We are
+                    open to valuable and strategic partnerships.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CTA ================= -->
+
+<section class="cta">
+
+    <span>
+        MAINASARA TRADING COMPANY
+    </span>
+
+    <h2>
+        Connecting Markets.
+        Creating Opportunities.
+    </h2>
+
+    <p>
+        Quality products, dependable supply, and relationships
+        built for long-term business value.
+    </p>
+
+    <a href="products.html">
+        EXPLORE OUR PRODUCTS →
+    </a>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-top">
+
+        <div class="footer-brand">
+
+            <h2>
+                MAINASARA <span>TRADING COMPANY</span>
+            </h2>
+
+            <p>
+                Connecting Markets. Supplying Quality.
+                Creating Opportunities.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>COMPANY</h3>
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Our Team</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>BUSINESS</h3>
+
+            <a href="products.html">Products</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>CONTACT</h3>
+
+            <p>Nigeria</p>
+            <p>info@mainasaratrading.com</p>
+            <p>+234 XXX XXX XXXX</p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 Mainasara Trading Company.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Connecting Markets. Supplying Quality.
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
